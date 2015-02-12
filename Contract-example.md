@@ -26,7 +26,7 @@ Onto the fun part: we instruct the syntactical part of the pipeline to recognize
 
 Such function will be located in the transform file and it is a typical Roslyn function where you get the original node and return a transformed version of such node. It is not the purpose of this sample to teach Roslyn, so we'll not go into details, you can see (and try, and change) the whole project [here](http://xslang.azurewebsites.net/#/project/3)
 
-    private static SyntaxNode ProcessContract(SyntaxNode node, Scope scope, SyntacticalExtension<SyntaxNode> extension)
+    SyntaxNode ProcessContract(SyntaxNode node, SyntacticalExtension extension)
 
 This is the function's declaration, receiving the parameter extension which contains all the moving parts (name, parameters, body) for the extension. The code:
 
