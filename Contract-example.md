@@ -57,4 +57,4 @@ Which is, basically: make sure they're all expressions and replace them with thi
 
 Et voila!, your extension is done. When debugging it in the web site it would look like this:
 
-
+![Debugging contract](https://github.com/xs-admin/Excess/blob/master/Doc/contract.png?raw=true)
