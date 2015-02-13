@@ -15,6 +15,7 @@ The pipeline in Excess follows the traditional path of compilers, the source doc
 The pipeline sections are detailed in the following pages: 
 
 * [Lexical Reference](https://github.com/xs-admin/Excess/wiki/Lexical-Reference)
+* [Syntactical Reference](https://github.com/xs-admin/Excess/wiki/Syntactical-Reference)
 
 ## Standard Extensions
 
