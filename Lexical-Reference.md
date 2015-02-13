@@ -89,3 +89,12 @@ Sometimes the extension writer wants to both transform the token stream AND appl
                 .then(VerifyArrayType));
 
 Where **VerifyArrayType** would be a semantical function aimed at making sure the type of the items of the array matches.
+
+## Extensions
+
+In addition to the **match** functionality, the lexical interface offers a high level **extension** method that matches the common variations of extensions, the API is:
+
+    lexical
+        .extension("ext_name", kind, transform);
+
+Where transform is either a syntactical or semantical free function as described above, optionally receiving an LexicalExtension object containing the extension items (name, parameters, body).
