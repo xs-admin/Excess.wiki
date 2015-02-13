@@ -36,3 +36,14 @@ There is also the issue of _where_ in the source code such extensions are allowe
 * **Expression**: The extension will appear inside user's code, but representing an assignment. You do not have to be specific in your declaration. An extension kind of value _Code_ will be recognized as expression but your transform functions must be ready to make the distinction.   
 * **Member**: The extension will look (syntactically speaking) as a method.
 * **Type**: The extension will look (syntactically speaking) as a type.
+
+## Scheduling changes
+
+As previously mentioned, Excess treats source code as an evolving document to which changes are applied. The primordial source of those changes is extension definition, injecting these global changes (match and transform) into the documents. However, this is not the only source. Every transform function is free to schedule changes to the current document to occur either in the current pass or in future passes.
+
+All such functions receive a parameter named "scope", which represents the global state of the compilation process and provides access to, among other things, the document being currently processed. Once obtained, you can invoke the **change** method to schedule changes:
+
+    var document = scope.GetDocument<Token, Node, Model>();
+    return document.change(node, transform);
+ 
+The change method has a few variations and depending on the type of the transformation function it will schedule the change in the appropriate pass. Additionally, the change method supports named changes. These serve the purpose of scheduling changes into specific pipeline points inside passes. You should consider this internal at the moment.
