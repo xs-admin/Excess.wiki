@@ -10,4 +10,4 @@ The following sections will introduce the platform:
 
 [Many more examples](https://github.com/xs-admin/Excess/wiki/Many-more-examples)
 
-
+[Programmer's Guide](https://github.com/xs-admin/Excess/wiki/Programmer's-guide)
