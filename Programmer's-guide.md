@@ -12,17 +12,6 @@ The Excess compiler follows the following principles:
 
 The pipeline in Excess follows the traditional path of compilers, the source document is parsed into tokens, then a syntax tree is built and then semantic meaning is assigned to the nodes in the tree. In addition, the compiler offers access to an environment interface where the user can configure compilation level properties, such as dependencies.
 
-The following sections will go in detail into all sections of the pipeline.
+The pipeline sections are detailed in the following pages: 
 
-## Lexical 
-
-In the lexical pass the compiler will tokenize the source text, then iterate over all tokens trying to find a match as injected. Once a match is found, the corresponding transformation is invoked and its results substituted in the token stream. Alternatively, if the transformation is a syntactical one the tokens will be marked and once the syntax tree is built the node corresponding to the lexical match will be transformed.
-
-By convention, the lexical pass is accessed via the "lexical" variable. On the website this variable is automatically created and assigned. Outside of it, the lexical pass can be accessed through the compiler as in: compiler.Lexical()
-
-### Matching
-
-The lexical pass injects changes into the compilation process by creating matches. A lexical match is a collection 
-of tokens that occur linearly in the source text. A match is created by calling the lexical.match() method, an extension can create as many matches as it deems necessary.
-
-   
+* Lexical 
