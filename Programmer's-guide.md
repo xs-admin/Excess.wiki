@@ -47,3 +47,27 @@ All such functions receive a parameter named "scope", which represents the globa
     return document.change(node, transform);
  
 The change method has a few variations and depending on the type of the transformation function it will schedule the change in the appropriate pass. Additionally, the change method supports named changes. These serve the purpose of scheduling changes into specific pipeline points inside passes. You should consider this internal at the moment.
+
+## Compilation Environment
+
+Eventually, Excess documents must be bundled and compiled to produce executable code. This setup is usually called a compilation. At the moment we do not offer engine level interfaces to deal with compilations. We, however, provide a Roslyn-specific compilation object and a general mechanism to address whatever layer is on top of the document. This mechanism is called the environment.
+
+Currently we have two uses for the environment:
+
+* **Dependencies**: One clear use of Excess is to provide syntactical alternatives to software libraries. As such, it is quite likely a final compilation will need to include foreign dependencies. Additionally, successful compilation needs the proper modules (_usings_ in c#).
+
+* **Display**: Extensions might want to be displayed in a particular way, the clearest example being which keywords should the text editor highlight.
+
+The functionality of the environment will certainly change, but we offer some examples of the current functionality for reference:
+
+    environment
+        //type dependency plus usings
+        .dependency<Compiler>(new [] {
+            "Excess.Compiler",
+            "Excess.Compiler.Core",
+            "Excess.Compiler.Roslyn"})
+        //hardcoded dependency, no usings
+        .dependency(string.Empty, path: Path.Combine(assemblyPath, "System.Runtime.dll"))
+        //keywords
+        .keyword("contract")
+   
