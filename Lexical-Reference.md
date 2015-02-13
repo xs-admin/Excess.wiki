@@ -24,7 +24,7 @@ Will match any of the characters listed (open parenthesis, the equal operator or
 
 But it will not match:
 
-    var foo = new int[] = {2, 3, 5}
+    var foo = new int[] {2, 3, 5}
 
 The matched tokens (or token sequences) can be assigned identifiers to be used later in the transformation process. In this case, the first character in the match can be referenced as "start", the open bracket as "open" and so on.
 
