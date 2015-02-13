@@ -16,6 +16,7 @@ The pipeline sections are detailed in the following pages:
 
 * [Lexical Reference](https://github.com/xs-admin/Excess/wiki/Lexical-Reference)
 * [Syntactical Reference](https://github.com/xs-admin/Excess/wiki/Syntactical-Reference)
+* [Semantical Reference](https://github.com/xs-admin/Excess/wiki/Semantical-Reference)
 
 ## Standard Extensions
 
