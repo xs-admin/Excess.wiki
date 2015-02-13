@@ -14,4 +14,24 @@ The pipeline in Excess follows the traditional path of compilers, the source doc
 
 The pipeline sections are detailed in the following pages: 
 
-* Lexical 
+* [Lexical Reference](https://github.com/xs-admin/Excess/wiki/Lexical-Reference)
+
+## Standard Extensions
+
+Although the platform is general enough to handle micro cases (see the **xs** language), we acknowledge the need for certain standardization in extension writing. This would benefit not only users of said extensions, but also writers, who shouldn't be needlessly writing the same matching code over and over. 
+
+As such, we propose a standard way to write _most_ extensions and provide the API for it:
+
+    <extension name> <extension id> ( <parameters> )
+    {
+        <extension body>
+    }  
+
+This is a fairly standard way of doing things in the industry (see C#'s using, lock, etc). It is easy to recognize and implement. Additionally, we make the extension id to be optional and in the future the parameters will be optional as well.
+
+There is also the issue of _where_ in the source code such extensions are allowed. For many cases, the extension makes only sense in certain context (you wouldn't want to see a **match** extension used as a method) and only in rare cases it makes sense to have it in multiple contexts. As such, all API dealing with extensions receives a parameter _kind_ which can take one of the following values:
+
+* **Code**: The extension will appear inside user's code (as opposed to declarations)
+* **Expression**: The extension will appear inside user's code, but representing an assignment. You do not have to be specific in your declaration. An extension kind of value _Code_ will be recognized as expression but your transform functions must be ready to make the distinction.   
+* **Member**: The extension will look (syntactically speaking) as a method.
+* **Type**: The extension will look (syntactically speaking) as a type.
