@@ -8,6 +8,6 @@ The following sections will introduce the platform:
 
 [An example: contract extension](https://github.com/xs-admin/Excess/wiki/Contract-example)
 
-[Many more examples](https://github.com/xs-admin/Excess/wiki/Many-more-examples)
+[A recipe index for all kind of extensions](https://github.com/xs-admin/Excess/wiki/Recipes)
 
 [Programmer's Guide](https://github.com/xs-admin/Excess/wiki/Programmer's-guide)
